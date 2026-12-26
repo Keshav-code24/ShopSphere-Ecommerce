@@ -1,33 +1,177 @@
-# ShopSphere — Full-stack E-Commerce
+# 🛒 ShopSphere – Full Stack E-Commerce Platform
 
-React + Vite frontend, Express + MongoDB backend, JWT authentication, product catalogue, server-side cart, order history, admin management and Razorpay Checkout test-mode integration.
+A modern full-stack e-commerce application built using **React.js, Node.js, Express.js, and MongoDB** with secure authentication, product management, shopping cart, order management, and Razorpay payment integration.
 
-## Requirements
-Node.js 18+ (Node 20 LTS recommended), MongoDB Atlas/local MongoDB, Razorpay test account.
+## 🚀 Features
 
-## Setup
-1. Copy `backend/.env.example` to `backend/.env` and fill in MongoDB URI, JWT secret and Razorpay TEST keys.
-2. Copy `frontend/.env.example` to `frontend/.env`.
-3. From this project root run:
-   ```bash
-   npm install
-   npm run dev
-   ```
-4. Frontend: http://localhost:5173 ; API health: http://localhost:5000/api/health
-5. In a second terminal run `npm run seed -w backend` to insert sample products.
+- 🔐 User Registration & Login with JWT Authentication
+- 🛍️ Product Catalogue and Product Details
+- 🛒 Shopping Cart Management
+- 📦 Order Placement and Order History
+- 👨‍💼 Admin Dashboard and Product Management
+- 💳 Razorpay Payment Gateway Integration (Test Mode)
+- 🔒 Password Hashing and Protected Routes
+- 📱 Responsive React Frontend
 
-## Admin account
-Register normally in the website. In MongoDB Atlas Data Explorer, open database `shopsphere`, collection `users`, find your account and set `role` to `admin`. Log out and log back in. No public admin registration endpoint is provided.
+## 🛠️ Tech Stack
 
-## Razorpay test mode
-Use Razorpay Dashboard **Test Mode** keys in `backend/.env`. The backend creates Razorpay orders and verifies the payment signature before marking an order paid. Never put the secret key in frontend env or commit `.env`. This is a portfolio/local-development implementation; configure Razorpay webhooks and payment reconciliation before production/live payments.
+**Frontend**
+- React.js
+- Vite
+- React Router
+- CSS
+- Lucide React
 
-## API
-- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
-- `GET /api/products`, `GET /api/products/:id`
-- Admin: `POST/PATCH/DELETE /api/products`
-- Customer: `GET/POST /api/cart`, `PATCH/DELETE /api/cart/:productId`
-- Customer: `POST /api/payments/create-order`, `POST /api/payments/verify`, `POST /api/payments/failed`
-- Customer: `GET /api/orders/my`; admin: `GET /api/orders`, `PATCH /api/orders/:id/status`
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- bcryptjs
 
-This is a complete portfolio starter application, not a certified production commerce system. Add automated tests, webhook reconciliation, robust inventory reservation, HTTPS, monitoring, backups and production security review before launch.
+**Payment Integration**
+- Razorpay (Test Mode)
+
+## 📁 Project Structure
+
+```text
+ShopSphere-Ecommerce/
+│
+├── backend/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── app.js
+│   │   ├── server.js
+│   │   └── seed.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── api.js
+│   │   ├── main.jsx
+│   │   ├── store.jsx
+│   │   └── style.css
+│   └── package.json
+│
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/Keshav-code24/ShopSphere-Ecommerce.git
+```
+
+### 2. Navigate to Project
+
+```bash
+cd ShopSphere-Ecommerce
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create `backend/.env` using `backend/.env.example`.
+
+Add your configuration:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=http://localhost:5173
+RAZORPAY_KEY_ID=your_razorpay_test_key
+RAZORPAY_KEY_SECRET=your_razorpay_test_secret
+```
+
+Create `frontend/.env` using `frontend/.env.example`.
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+### 5. Start the Application
+
+```bash
+npm run dev
+```
+
+Frontend: http://localhost:5173
+
+Backend API: http://localhost:5000
+
+### 6. Seed Sample Products
+
+In a separate terminal, run:
+
+```bash
+npm run seed -w backend
+```
+
+## 👨‍💻 Admin Setup
+
+1. Register a normal user account.
+2. Open your MongoDB database.
+3. Find the `users` collection.
+4. Change your account's `role` field to `admin`.
+5. Log out and log in again.
+
+## 💳 Payment Integration
+
+ShopSphere integrates Razorpay Checkout in test mode.
+
+- Backend creates payment orders.
+- Payment signatures are verified on the server.
+- Orders are marked paid after successful verification.
+
+**Note:** Use Razorpay test credentials for development. Never expose secret keys in frontend code or commit environment files.
+
+## 🔒 Security
+
+- JWT-based authentication
+- Password hashing with bcrypt
+- Protected API routes
+- Helmet security middleware
+- Rate limiting
+- Environment-based configuration
+
+## 🚧 Future Improvements
+
+- Product Reviews & Ratings
+- Wishlist Functionality
+- Advanced Product Search & Filters
+- Order Tracking
+- Email Notifications
+- Automated Testing
+- Production Payment Webhooks
+
+## 👨‍💻 Developer
+
+**Keshav Thakur**
+
+GitHub: https://github.com/Keshav-code24
+
+Project Repository: https://github.com/Keshav-code24/ShopSphere-Ecommerce
+
+---
+
+⭐ If you like this project, consider giving it a star!
+
+**Built with ❤️ using React, Node.js, Express & MongoDB.**
+
+*Note: This is a portfolio/local-development project. Production deployment requires additional security review, payment webhook reconciliation, inventory handling, monitoring and testing.*

@@ -1,0 +1,9 @@
+require("dotenv").config();const mongoose=require("mongoose");const connect=require("./config/db");const {Product}=require("./models/index");
+const data=[
+{name:"Studio Wireless Headphones",description:"Comfortable over-ear headphones with rich sound and long battery life.",price:2499,category:"Electronics",stock:18,featured:true,imageUrl:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900"},
+{name:"Everyday Smart Watch",description:"A sleek everyday smartwatch for activity, notifications and style.",price:3299,category:"Electronics",stock:14,featured:true,imageUrl:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900"},
+{name:"Minimal Leather Backpack",description:"A versatile backpack with a clean silhouette and roomy compartments.",price:1899,category:"Accessories",stock:22,featured:true,imageUrl:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900"},
+{name:"Classic Running Sneakers",description:"Lightweight everyday sneakers designed for comfort and movement.",price:2799,category:"Fashion",stock:12,imageUrl:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"},
+{name:"Ceramic Coffee Set",description:"A modern ceramic cup set for your daily coffee ritual.",price:899,category:"Home",stock:30,imageUrl:"https://images.unsplash.com/photo-1517256673644-36ad11246d21?w=900"},
+{name:"Warm Desk Lamp",description:"Warm, focused lighting for reading and working.",price:1499,category:"Home",stock:16,imageUrl:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900"}];
+(async()=>{try{await connect();for(const p of data)await Product.updateOne({name:p.name},{$setOnInsert:p},{upsert:true});console.log("Sample products ready");}catch(e){console.error(e.message);process.exitCode=1;}finally{await mongoose.disconnect();}})();
